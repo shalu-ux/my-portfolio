@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salu | Full Stack Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --border: #222;
+      --accent: #7c6ef7;
+      --accent2: #a78bfa;
+      --text: #e8e8e8;
+      --muted: #888;
+      --white: #fff;
+      --card: #131313;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: 'Fira Code', monospace; font-size: 1.1rem; color: var(--accent2); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.85rem; color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+
+    /* HERO */
+    #home {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 7rem 2rem 4rem;
+      max-width: 1100px; margin: 0 auto;
+      gap: 3rem;
+    }
+    .hero-left { flex: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(124,110,247,0.12); border: 1px solid rgba(124,110,247,0.3);
+      color: var(--accent2); font-size: 0.75rem; padding: 0.3rem 0.8rem;
+      border-radius: 999px; margin-bottom: 1.5rem;
+    }
+    .hero-badge span { width: 6px; height: 6px; background: #4ade80; border-radius: 50%; display: inline-block; }
+    .hero-title { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.15; margin-bottom: 0.5rem; }
+    .hero-title .name { color: var(--accent2); }
+    .hero-sub { font-size: 1rem; color: var(--muted); max-width: 480px; margin: 1rem 0 2rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.65rem 1.5rem; border-radius: 8px; font-size: 0.88rem;
+      font-weight: 500; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent2); }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent2); }
+    .hero-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; }
+    .stat-num { font-size: 2rem; font-weight: 700; color: var(--white); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); }
+    .hero-right { flex-shrink: 0; }
+    .hero-img-wrap {
+      width: 260px; height: 260px; border-radius: 50%;
+      overflow: hidden; border: 3px solid var(--accent);
+      box-shadow: 0 0 40px rgba(124,110,247,0.25);
+    }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.75rem; color: var(--accent2); font-family: 'Fira Code', monospace; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; margin-bottom: 1rem; }
+    .section-desc { color: var(--muted); max-width: 560px; margin-bottom: 3rem; }
+    .divider { width: 100%; height: 1px; background: var(--border); margin: 0 auto; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem; }
+    .about-values { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .value-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .value-card h4 { font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--white); }
+    .value-card p { font-size: 0.8rem; color: var(--muted); }
+    .about-right { }
+    .focus-list { list-style: none; margin-bottom: 2rem; }
+    .focus-list li { font-size: 0.85rem; color: var(--muted); padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
+    .focus-list li::before { content: '→ '; color: var(--accent2); }
+    .edu-item { margin-bottom: 1rem; }
+    .edu-item h4 { font-size: 0.9rem; color: var(--white); }
+    .edu-item p { font-size: 0.8rem; color: var(--muted); }
+    .about-mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .mini-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; text-align: center; }
+    .mini-stat .num { font-size: 1.6rem; font-weight: 700; color: var(--accent2); }
+    .mini-stat .lbl { font-size: 0.72rem; color: var(--muted); }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .project-img { width: 100%; height: 170px; object-fit: cover; display: block; }
+    .project-body { padding: 1.2rem; }
+    .project-dates { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .project-title { font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+    .project-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.8rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .tag { font-size: 0.7rem; background: rgba(124,110,247,0.12); border: 1px solid rgba(124,110,247,0.25); color: var(--accent2); padding: 0.2rem 0.55rem; border-radius: 5px; }
+    .project-link { font-size: 0.8rem; color: var(--accent2); display: flex; align-items: center; gap: 0.3rem; }
+    .project-link:hover { text-decoration: underline; }
+    .live-badge { font-size: 0.65rem; background: rgba(74,222,128,0.12); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); padding: 0.15rem 0.45rem; border-radius: 4px; margin-left: auto; }
+
+    /* ACHIEVEMENTS */
+    .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
+    .ach-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem; }
+    .ach-card h4 { font-size: 0.9rem; color: var(--white); margin-bottom: 0.4rem; }
+    .ach-card p { font-size: 0.78rem; color: var(--muted); }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem; }
+    .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; }
+    .skill-card h4 { font-size: 0.8rem; color: var(--accent2); font-family: 'Fira Code', monospace; margin-bottom: 0.8rem; }
+    .skill-list { list-style: none; }
+    .skill-list li { font-size: 0.82rem; color: var(--muted); padding: 0.25rem 0; border-bottom: 1px solid var(--border); }
+    .skill-list li:last-child { border: none; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .contact-info h3 { font-size: 1.1rem; margin-bottom: 1rem; }
+    .contact-item { display: flex; flex-direction: column; margin-bottom: 1rem; }
+    .contact-item span { font-size: 0.72rem; color: var(--accent2); font-family: 'Fira Code', monospace; margin-bottom: 0.2rem; }
+    .contact-item a, .contact-item p { font-size: 0.88rem; color: var(--muted); }
+    .avail-box { margin-top: 1.5rem; background: rgba(74,222,128,0.07); border: 1px solid rgba(74,222,128,0.2); border-radius: 10px; padding: 1rem; }
+    .avail-box h4 { font-size: 0.85rem; color: #4ade80; margin-bottom: 0.3rem; }
+    .avail-box p { font-size: 0.78rem; color: var(--muted); }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .form-group label { font-size: 0.75rem; color: var(--muted); }
+    .form-group input, .form-group textarea {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.6rem 0.9rem; color: var(--text); font-size: 0.85rem; font-family: 'Inter', sans-serif;
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 2rem;
+    }
+    .footer-brand { font-family: 'Fira Code', monospace; color: var(--accent2); font-size: 1rem; margin-bottom: 0.5rem; }
+    .footer-tagline { font-size: 0.78rem; color: var(--muted); max-width: 300px; }
+    .footer-links h5 { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+    .footer-links ul li a { font-size: 0.8rem; color: var(--muted); transition: color 0.2s; }
+    .footer-links ul li a:hover { color: var(--white); }
+    .footer-bottom { text-align: center; font-size: 0.73rem; color: var(--muted); padding: 1rem 0 1.5rem; }
+
+    @media (max-width: 768px) {
+      #home { flex-direction: column-reverse; text-align: center; }
+      .hero-stats { justify-content: center; }
+      .hero-btns { justify-content: center; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">&lt; &gt; S</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="home" style="display:flex; align-items:center; justify-content:space-between; min-height:100vh; padding: 7rem 2rem 4rem; max-width:1100px; margin:0 auto; gap:3rem;">
+  <div class="hero-left">
+    <div class="hero-badge"><span></span> Available for work &nbsp;·&nbsp; Noida, Uttar Pradesh</div>
+    <div class="hero-title">Hey, I'm <span class="name">Salu</span></div>
+    <div class="hero-sub">Full Stack Developer delivering pixel-perfect frontends, scalable backends, and clean, maintainable code that solve real-world problems.</div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Let's Talk</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">5+</div><div class="stat-label">Key Projects</div></div>
+      <div><div class="stat-num">10+</div><div class="stat-label">Technologies</div></div>
+      <div><div class="stat-num">4+</div><div class="stat-label">Certifications</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="salu.jpeg" alt="Salu" />
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Get to Know Me</div>
+  <div class="section-title">About Me</div>
+  <div class="section-desc">Passionate Full Stack Developer crafting innovative digital solutions</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm Salu, a Full Stack Developer with hands-on experience in building scalable applications using modern technologies. Known for my strong foundation in Python Programming principles.</p>
+      <p>Experienced in problem-solving, code quality, and working effectively with teams using agile methodologies. My journey spans from crafting responsive frontend experiences to architecting robust backend systems. Currently pursuing my Bachelor's in Computer Application.</p>
+      <p>What drives me is the intersection of creativity and logic — transforming complex problems into elegant, user-friendly solutions.</p>
+      <div class="about-values">
+        <div class="value-card"><h4>Continuous Learning</h4><p>Always exploring new technologies and staying ahead of industry trends.</p></div>
+        <div class="value-card"><h4>Problem Solving</h4><p>Breaking down complex challenges into elegant, scalable solutions.</p></div>
+        <div class="value-card"><h4>Team Collaboration</h4><p>Building strong relationships and contributing to collective success.</p></div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-mini-stats">
+        <div class="mini-stat"><div class="num">5+</div><div class="lbl">Major Projects</div></div>
+        <div class="mini-stat"><div class="num">4+</div><div class="lbl">Certifications</div></div>
+        <div class="mini-stat"><div class="num">1</div><div class="lbl">Hackathons</div></div>
+        <div class="mini-stat"><div class="num">10+</div><div class="lbl">Tech Skills</div></div>
+      </div>
+      <div style="margin-top:2rem;">
+        <div class="section-label" style="margin-bottom:0.5rem;">Currently Focused On</div>
+        <ul class="focus-list">
+          <li>Advanced React Patterns & Performance Optimization</li>
+          <li>Microservices Architecture & System Design</li>
+          <li>AI/ML Integration in Web Applications</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:0.5rem;">Education</div>
+        <div class="edu-item"><h4>B.C.A</h4><p>Maharishi University of Information Technology · 2023–2026</p></div>
+        <div class="edu-item"><h4>10th (PCM)</h4><p>Maharishi Vidya Mandir · 2022–2023</p></div>
+        <div class="edu-item"><h4>12th (PCM)</h4><p>NIOS (National Institute of Open Schooling) · 2021–2022</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Featured Work</div>
+  <div class="section-title">Projects That Matter</div>
+  <div class="section-desc">Building scalable solutions that solve real problems and create meaningful impact</div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <img class="project-img" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80" alt="Bhukha Bhalu" />
+      <div class="project-body">
+        <div class="project-dates">Jan 2024 – Present</div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <div class="project-title">Bhukha Bhalu</div>
+          <div class="live-badge">Live</div>
+        </div>
+        <div class="project-desc">A responsive full-stack food platform using Django and Bootstrap 5. Includes secure login, dynamic database models, and custom backend views for fitness tracking.</div>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">Django</span><span class="tag">HTML/CSS</span><span class="tag">SQLite</span>
+        </div>
+        <a class="project-link" href="https://kuxhagr1.onrender.com" target="_blank">View Live Project →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img class="project-img" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80" alt="Cube Service" />
+      <div class="project-body">
+        <div class="project-dates">Aug 2023 – Dec 2023</div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <div class="project-title">Cube Service</div>
+          <div class="live-badge">Live</div>
+        </div>
+        <div class="project-desc">On-demand home services marketplace with dynamic scheduling, AI-powered recommendations, and role-based access for users, providers & admins.</div>
+        <div class="project-tags">
+          <span class="tag">Django</span><span class="tag">Google Gemini</span><span class="tag">Python</span><span class="tag">JS</span>
+        </div>
+        <a class="project-link" href="https://ucservice.onrender.com" target="_blank">View Live Project →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img class="project-img" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80" alt="Thik Hoga Saab" />
+      <div class="project-body">
+        <div class="project-dates">Mar 2023 – Jul 2023</div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <div class="project-title">Thik Hoga Saab</div>
+          <div class="live-badge">Live</div>
+        </div>
+        <div class="project-desc">On-demand healthcare platform for doctor consultation booking powered by Google Gemini AI with real-time slot booking and digital prescription tracking.</div>
+        <div class="project-tags">
+          <span class="tag">Django</span><span class="tag">Google Gemini AI</span><span class="tag">SQL</span>
+        </div>
+        <a class="project-link" href="https://hoga-sab-thik.onrender.com" target="_blank">View Live Project →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img class="project-img" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80" alt="Coupon Lelo" />
+      <div class="project-body">
+        <div class="project-dates">2024</div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <div class="project-title">Coupon Lelo</div>
+          <div class="live-badge">Live</div>
+        </div>
+        <div class="project-desc">Responsive web platform for delivering exclusive discounts and promo codes for top e-commerce brands with dynamic filtering and automated updates.</div>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">Django</span><span class="tag">HTML/CSS</span>
+        </div>
+        <a class="project-link" href="https://couponlelo.onrender.com" target="_blank">View Live Project →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img class="project-img" src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&q=80" alt="SpendWise" />
+      <div class="project-body">
+        <div class="project-dates">2024</div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <div class="project-title">SpendWise</div>
+          <div class="live-badge">Live</div>
+        </div>
+        <div class="project-desc">Personal finance tracking tool for monitoring daily expenses and managing budget effectively with data visualization and secure authentication.</div>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">Django</span><span class="tag">SQLite</span>
+        </div>
+        <a class="project-link" href="https://spendwise-jpcu.onrender.com" target="_blank">View Live Project →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">Recognition & Impact</div>
+  <div class="section-title">Key Achievements</div>
+  <div class="section-desc">Milestones that define my journey as a developer</div>
+  <div class="ach-grid">
+    <div class="ach-card"><h4>Full-Stack Deployments</h4><p>Successfully built and deployed multiple full-stack web applications using Python and Django frameworks with seamless checkout workflows.</p></div>
+    <div class="ach-card"><h4>Industry Certifications</h4><p>Earned industry-recognised certifications in Python Programming, Data Science & Analytics and SQL from LetsUpgrade, Deloitte, TATA Forage and HP LIFE.</p></div>
+    <div class="ach-card"><h4>DSA & Database Mastery</h4><p>Applied DSA and Database concepts to manage data effectively, improve website performance, and provide a better user experience.</p></div>
+    <div class="ach-card"><h4>Hackathon Participant</h4><p>Participated in the Internal Campus Hackathon at Maharishi University of Information Technology, collaborating in a team on innovative software solutions.</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills & Technologies</div>
+  <div class="section-title">What I Work With</div>
+  <div class="section-desc">Building modern applications with cutting-edge technologies</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h4>// Frontend</h4>
+      <ul class="skill-list">
+        <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive UI</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h4>// Backend</h4>
+      <ul class="skill-list">
+        <li>Python</li><li>Django</li><li>PHP</li><li>SQL / SQLite</li><li>Power BI</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h4>// Tools & Platforms</h4>
+      <ul class="skill-list">
+        <li>GitHub</li><li>VS Code</li><li>PythonAnywhere</li><li>Vercel</li><li>Render</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h4>// Core Concepts</h4>
+      <ul class="skill-list">
+        <li>Full-Stack Dev</li><li>DSA</li><li>Real-Time Apps</li><li>Authentication</li><li>Responsive UI Design</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Work Together</div>
+  <div class="section-title">Get In Touch</div>
+  <div class="section-desc">Ready to bring your ideas to life? I'm always excited to collaborate on new projects.</div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item"><span>Email</span><p>——</p></div>
+      <div class="contact-item"><span>Phone</span><p>——</p></div>
+      <div class="contact-item"><span>Location</span><p>——</p></div>
+      <div class="avail-box">
+        <h4>✦ Available for Work</h4>
+        <p>Currently open to new opportunities and freelance projects. Let's discuss how we can work together!</p>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your name" /></div>
+        <div class="form-group"><label>Email Address *</label><input type="email" placeholder="your@email.com" /></div>
+      </div>
+      <div class="form-group"><label>Subject *</label><input type="text" placeholder="Project inquiry" /></div>
+      <div class="form-group"><label>Message *</label><textarea placeholder="Tell me about your project..."></textarea></div>
+      <button class="btn btn-primary" style="align-self:flex-start;">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">&lt; &gt; Salu</div>
+    <div class="footer-tagline">Full Stack Engineer delivering pixel-perfect frontends, scalable backends, and AI agents that solve real-world problems.</div>
+    <div style="font-size:0.72rem; color:#4ade80; margin-top:0.5rem;">● Available for new opportunities</div>
+  </div>
+  <div class="footer-links">
+    <h5>Quick Links</h5>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">© 2024 Salu · All rights reserved</div>
+
+</body>
+</html>
